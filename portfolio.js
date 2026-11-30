@@ -8,7 +8,7 @@ const translated = [...document.querySelectorAll('[data-en]')].map(element => ({
   element, pt: element.textContent.trim(), en: element.dataset.en,
 }));
 const defaults = { language: 'pt', theme: 'system', accent: 'teal', size: 'normal',
-  background: true, spotlight: true, motion: true };
+  background: false, spotlight: false, motion: false };
 let settings = { ...defaults };
 try {
   const saved = JSON.parse(localStorage.getItem('portfolio-preferencias'));
@@ -25,11 +25,15 @@ const context = canvas.getContext('2d');
 let pointer = null;
 const queries = {
   projetos: { sql: 'SELECT projeto, plataforma FROM portfolio;', rows: [
-    ['Portal da Câmara de Boa Vista do Ramos', 'Web'], ['Notícias do Ramos', 'Web'], ['NEXFIT', 'Mobile'],
+    ['Notícias do Ramos', 'Web'], ['Ambiencestudio R', 'Web'],
+    ['Sistema de Protocolo Legislativo', 'Desktop'], ['Portal da Câmara de Boa Vista do Ramos', 'Web'],
+    ['NEXFIT', 'Mobile'],
   ] },
   tecnologias: { sql: 'SELECT tecnologia, projeto FROM tecnologias;', rows: [
     ['Supabase / Cloudflare Workers', 'Portal da Câmara'],
-    ['Node.js / Express', 'Notícias do Ramos'], ['React Native / Expo', 'NEXFIT'],
+    ['Node.js / Express / MySQL', 'Notícias do Ramos'],
+    ['React / Next.js / Cloudflare D1', 'Ambiencestudio R'],
+    ['Python / SQLite', 'Sistema de Protocolo Legislativo'], ['React Native / Expo', 'NEXFIT'],
   ] },
   backend: { sql: "SELECT projeto, plataforma\nFROM portfolio\nWHERE plataforma = 'Web';" },
 };
@@ -121,7 +125,7 @@ function draw() {
 function apply() {
   const english = settings.language === 'en';
   root.lang = english ? 'en' : 'pt-BR';
-  document.title = english ? 'Dassaévy Ono | Backend Development' : 'Dassaévy Ono | Desenvolvimento Backend';
+  document.title = english ? 'Dassaévy Ono | Junior Full-Stack Developer' : 'Dassaévy Ono | Desenvolvedor Full Stack Júnior';
   for (const { element, pt, en } of translated) element.textContent = english ? en : pt;
   language.textContent = english ? 'PT' : 'EN';
   language.setAttribute('aria-label', english ? 'Mudar para Português' : 'Switch to English');
