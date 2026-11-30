@@ -45,7 +45,7 @@ nav, .acoes { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: cent
   background: radial-gradient(circle 18px at var(--x, -24px) var(--y, -24px),
     #81e5ef0f 0 46%, #81e5ef80 49% 53%, #81e5ef24 56%, transparent 100%);
 }
-@media (pointer: fine) {
+@media (any-pointer: fine) {
   [data-spotlight="true"] .apresentacao[data-pointer="true"]::before { opacity: 1 }
 }
 h1, h2, h3 { line-height: 1.15; margin: 0 0 .75rem }
@@ -145,3 +145,34 @@ main, footer { width: min(72rem, calc(100% - 2.5rem)); }
 .credenciais { columns: 2; column-gap: 2.5rem; padding-inline-start: 1.25rem; }
 .credenciais li { break-inside: avoid; margin-bottom: .55rem; }
 @media (max-width: 41rem) { .credenciais { columns: 1; } }
+
+/* Ondulações de toque sobre a página, sem interceptar cliques ou gestos. */
+.onda-toque {
+  position: fixed;
+  z-index: 3;
+  width: 7rem;
+  height: 7rem;
+  pointer-events: none;
+}
+.onda-toque::before,
+.onda-toque::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border: 2px solid light-dark(#1586a5, #a5f0ff);
+  border-radius: 50%;
+  box-shadow: 0 0 .6rem #64d5ed66, inset 0 0 .45rem #64d5ed55;
+  animation: onda-toque .62s ease-out both;
+}
+.onda-toque { animation: onda-vida .72s linear both; }
+.onda-toque::after { animation-delay: .09s; }
+@keyframes onda-toque {
+  from { opacity: .85; transform: scale(.10); }
+  to { opacity: 0; transform: scale(1); }
+}
+@keyframes onda-vida {
+  from, to { transform: translate(-50%, -50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onda-toque { display: none; }
+}
