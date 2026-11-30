@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dassaévy Ono | Desenvolvimento Backend</title>
-    <meta name="description" content="Portfólio de Dassaévy Ono, desenvolvedor com foco em backend, portais web e aplicações mobile.">
+    <title>Dassaévy Ono | Desenvolvedor Full Stack Júnior</title>
+    <meta name="description" content="Projetos de Dassaévy Ono, Desenvolvedor Full Stack Júnior com Python, JavaScript, Node.js, SQL e APIs REST. Código, demonstrações, formação e contato.">
+    <meta property="og:title" content="Dassaévy Ono | Desenvolvedor Full Stack Júnior">
+    <meta property="og:description" content="Projetos full stack com Node.js, React, Python e SQL.">
     <link rel="stylesheet" href="style.css">
     <script src="portfolio.js" defer></script>
 </head>
@@ -32,20 +34,21 @@
 
     <div class="hero-grid">
         <div class="hero-texto">
-            <p class="funcao" data-en="Backend Development">Desenvolvimento Backend</p>
-            <h1>Dassaévy<br> Ono<span aria-hidden="true">.</span></h1>
-            <p class="resumo" data-en="I build web portals, publishing workflows, integrations and authentication for web and mobile applications.">Desenvolvo portais web, fluxos de publicação, integrações e autenticação para aplicações web e mobile.</p>
+            <h1>Dassaévy Ono</h1>
+            <p class="funcao" data-en="Junior Full-Stack Developer">Desenvolvedor Full Stack Júnior</p>
+            <p class="resumo" data-en="I build web applications with responsive interfaces, REST APIs and relational databases. I am looking for a junior full-stack developer role.">Desenvolvo aplicações web com interfaces responsivas, APIs REST e bancos de dados relacionais. Busco uma oportunidade como desenvolvedor full stack júnior.</p>
             <nav class="menu" aria-label="Navegação principal">
                 <a class="link-projeto principal" href="#projetos" data-en="View projects">Ver projetos</a>
-                <a class="link-projeto" href="https://www.linkedin.com/in/dassa%C3%A9vy-ono-498384221/">LinkedIn</a>
+                <a class="link-projeto" href="#contato" data-en="Get in touch">Entrar em contato</a>
             </nav>
         </div>
-        <div class="mapa" aria-hidden="true">
-            <div class="mapa-titulo">DASSAEVY ONO / STACK</div>
-            <div class="mapa-centro">backend</div>
-            <div class="mapa-nos">
-                <span>Node.js</span><span>Supabase</span><span>Cloudflare</span>
-            </div>
+        <div class="mapa">
+            <h2 class="mapa-titulo" data-en="Technologies">Tecnologias</h2>
+            <dl class="stack-grupos">
+                <div><dt>Frontend</dt><dd>JavaScript, TypeScript, React, HTML e CSS</dd></div>
+                <div><dt>Backend</dt><dd>Python, Node.js, Express e APIs REST</dd></div>
+                <div><dt data-en="Data and version control">Dados e versionamento</dt><dd>SQL, MySQL, SQLite, Git e GitHub</dd></div>
+            </dl>
         </div>
     </div>
 </div>
@@ -54,59 +57,59 @@
     <section class="projetos" id="projetos">
         <h2 data-en="Selected projects">Projetos selecionados</h2>
         <div class="projetos-grid">
-    <article class="projeto">    
-        <p class="categoria" data-en="Institutional portal">Portal institucional</p>
-        <h3 data-en="Boa Vista do Ramos City Council Portal">Portal da Câmara de Boa Vista do Ramos</h3>
-        <p data-en="I work on the Boa Vista do Ramos City Council website and transparency portal. My work includes the news publishing dashboard, revenue and expense filters, and integration with the legislative process support system (SAPL)."> Atuo no desenvolvimento do portal institucional e do Portal da Transparência
-            da Câmara Municipal de Boa Vista do Ramos. Meu trabalho inclui o painel
-            administrativo para publicação de notícias, os filtros de consulta de
-            receitas e despesas e a integração com o Sistema de Apoio ao Processo
-            Legislativo (SAPL).
-        </p>        
-        <p class="stack">Supabase · Cloudflare Workers · SAPL</p>
-        <a class="link-projeto" href="https://portal.camaraboavistadoramos.com.br/" data-en="Visit the City Council portal">Visitar o Portal da Câmara</a>
-    </article>
-        
-    <article class="projeto">    
-        <p class="categoria" data-en="News portal">Portal de notícias</p>
-        <h3>Notícias do Ramos</h3>
-        <p data-en="I develop a regional news portal with Node.js and Express. It includes an admin dashboard to edit posts and upload images.">
-            Desenvolvo um portal de notícias regionais com Node.js e Express.
-            O projeto inclui um painel administrativo para editar publicações e enviar imagens.
-        </p>
-        <p class="stack">Node.js · Express</p>
-        <a class="link-projeto" href="https://github.com/Dassaevy-Ono/noticias-do-ramos" data-en="View source on GitHub">
-            Ver código no GitHub
-        </a>
-    </article>  
-
-    <article class="projeto">
-        <p class="categoria" data-en="Mobile app">Aplicativo mobile</p>
-        <h3>NEXFIT</h3>
-        <p data-en="An app in development that connects trainees and trainers. I worked on authentication, user profiles, and linking trainees to trainers with a code.">
-            Aplicativo em desenvolvimento para conectar alunos e treinadores. Trabalhei na autenticação, nos perfis de usuários e na vinculação entre alunos e treinadores por código.
-        </p>
-        <p class="stack">React Native · Expo</p>
-        <a class="link-projeto" href="https://github.com/Dassaevy-Ono/NEXFIT" data-en="View NEXFIT source">
-            Ver código do NEXFIT
-        </a>
-    </article>
-
+            <article class="projeto">
+                <p class="categoria" data-en="Web application">Aplicação web</p>
+                <h3>Notícias do Ramos</h3>
+                <p data-en="Regional news portal with an admin dashboard, session authentication, post editing and image uploads. Data is stored in MySQL.">Portal regional com painel administrativo, autenticação por sessão, edição de publicações e envio de imagens. Os dados são armazenados em MySQL.</p>
+                <p class="stack">JavaScript · Node.js · Express · MySQL</p>
+                <div class="projeto-links">
+                    <a class="link-projeto" href="https://github.com/Dassaevy-Ono/noticias-do-ramos" data-en="View source">Ver código</a>
+                    <a class="link-projeto" href="https://www.noticiasdoramos.com.br/" data-en="Visit site">Abrir site</a>
+                </div>
+            </article>
+            <article class="projeto">
+                <p class="categoria" data-en="Full-stack application">Aplicação full stack</p>
+                <h3>Ambiencestudio R</h3>
+                <p data-en="Customer, subscription and loyalty management system. Includes an admin dashboard, an API, versioned SQL migrations and business-rule tests.">Sistema de gestão de clientes, assinaturas e fidelidade. Inclui painel administrativo, API, migrações SQL versionadas e testes das regras de negócio.</p>
+                <p class="stack">TypeScript · React · Next.js · Cloudflare D1</p>
+                <div class="projeto-links">
+                    <a class="link-projeto" href="https://github.com/Dassaevy-Ono/ambiencestudio-r-gestao" data-en="View source">Ver código</a>
+                    <a class="link-projeto" href="https://ambiencestudio-r-gestao.dassajono.chatgpt.site" data-en="Visit site">Abrir site</a>
+                </div>
+            </article>
+            <article class="projeto">
+                <p class="categoria" data-en="Desktop application">Aplicação desktop</p>
+                <h3>Sistema de Protocolo Legislativo</h3>
+                <p data-en="Legislative records and workflow tracking, deadline monitoring and PDF receipt generation, with local SQLite storage.">Cadastro e tramitação de matérias legislativas, acompanhamento de prazos e geração de comprovantes em PDF, com persistência local em SQLite.</p>
+                <p class="stack">Python · SQLite · ReportLab</p>
+                <div class="projeto-links">
+                    <a class="link-projeto" href="https://github.com/Dassaevy-Ono/sistema-protocolo-legislativo" data-en="View source">Ver código</a>
+                </div>
+            </article>
+            <article class="projeto">
+                <p class="categoria" data-en="Institutional portal">Portal institucional</p>
+                <h3>Portal da Câmara</h3>
+                <p data-en="News publishing dashboard, revenue and expense filters in the transparency portal, and integration with the legislative process support system (SAPL).">Painel administrativo de notícias, filtros de receita e despesa no Portal da Transparência e integração com o Sistema de Apoio ao Processo Legislativo (SAPL).</p>
+                <p class="stack">Supabase · Cloudflare Workers · SAPL</p>
+                <div class="projeto-links">
+                    <a class="link-projeto" href="https://portal.camaraboavistadoramos.com.br/" data-en="Visit site">Abrir site</a>
+                </div>
+            </article>
+            <article class="projeto">
+                <p class="categoria" data-en="Mobile app">Aplicativo mobile</p>
+                <h3>NEXFIT</h3>
+                <p data-en="App in development that connects trainees and trainers through authentication, user profiles and pairing codes.">Aplicativo em desenvolvimento para conectar alunos e treinadores, com autenticação, perfis e vínculo por código.</p>
+                <p class="stack">React Native · Expo · TypeScript · Supabase</p>
+                <div class="projeto-links">
+                    <a class="link-projeto" href="https://github.com/Dassaevy-Ono/NEXFIT" data-en="View source">Ver código</a>
+                </div>
+            </article>
         </div>
     </section>
 
     <section class="sobre" id="sobre">
         <h2 data-en="About me">Sobre mim</h2>
-        <p data-en="I work on backend projects involving content publishing, authentication, and system integrations. I bring ten years of experience in public administration to my work on institutional web portals.">
-            Desenvolvo soluções de backend para publicação de conteúdo, autenticação e integração de sistemas. Minha experiência de 10 anos em administração pública contribui para meu trabalho com portais institucionais.
-        </p>
-        <h3 data-en="Tools I use in my projects">Tecnologias que uso nos projetos</h3>
-        <ul>
-            <li data-en="Node.js and Express for Notícias do Ramos">Node.js e Express no portal Notícias do Ramos</li>
-            <li data-en="Supabase and Cloudflare Workers for the City Council portal">Supabase e Cloudflare Workers no Portal da Câmara</li>
-            <li data-en="Git and GitHub for version control on this portfolio">Git e GitHub no versionamento deste portfólio</li>
-            <li data-en="React Native and Expo for NEXFIT, an app that connects trainees and trainers">React Native e Expo no desenvolvimento do NEXFIT, aplicativo que conecta alunos e treinadores</li>
-        </ul>
+        <p data-en="I hold a degree in Systems Analysis and Development from Estácio and am pursuing an MBA in Artificial Intelligence. My experience in public administration informs projects such as the legislative records system and the City Council portal.">Sou formado em Análise e Desenvolvimento de Sistemas pela Estácio e curso MBA em Inteligência Artificial. Minha experiência em administração pública orienta projetos como o Sistema de Protocolo Legislativo e o Portal da Câmara.</p>
     </section>
 
     <section id="consulta">
@@ -124,8 +127,8 @@
         <h2 data-en="Education and credentials">Formação e certificações</h2>
         <h3 data-en="Higher education">Formação acadêmica</h3>
         <ul>
-            <li><strong data-en="MBA in Artificial Intelligence">MBA em Inteligência Artificial</strong> · Estácio · <span data-en="2026–2027 (in progress)">2026–2027 (cursando)</span></li>
-            <li><strong data-en="Degree in Systems Analysis and Development">Graduação em Análise e Desenvolvimento de Sistemas</strong> · 2026</li>
+            <li><strong data-en="MBA in Artificial Intelligence">MBA em Inteligência Artificial</strong> · Estácio · <span data-en="2026 (in progress)">2026 (cursando)</span></li>
+            <li><strong data-en="Degree in Systems Analysis and Development">Graduação em Análise e Desenvolvimento de Sistemas</strong> · Estácio · 2026</li>
             <li><strong data-en="Postgraduate program in Business Intelligence, Big Data and Analytics">Pós-graduação em Business Intelligence, Big Data e Analytics</strong> · <span data-en="Data Science">Ciência de Dados</span> · Anhanguera · 2023</li>
             <li><strong data-en="Technology degree in Public Management">Graduação em Tecnologia em Gestão Pública</strong> · UEA · 2017</li>
         </ul>
@@ -182,7 +185,7 @@
     </section>
     <section class="contato" id="contato">
         <h2 data-en="Contact">Contato</h2>
-        <p data-en="Want to talk about my projects? Get in touch on LinkedIn or WhatsApp.">Quer conversar sobre meus projetos? Entre em contato pelo LinkedIn ou WhatsApp.</p>
+        <p data-en="I am open to junior full-stack developer opportunities. Get in touch via LinkedIn or WhatsApp.">Busco oportunidades como Desenvolvedor Full Stack Júnior. Entre em contato pelo LinkedIn ou WhatsApp.</p>
         <a class="link-projeto" href="https://www.linkedin.com/in/dassa%C3%A9vy-ono-498384221/" data-en="Contact on LinkedIn">Entrar em contato pelo LinkedIn</a>
         <span aria-hidden="true"> · </span>
         <a class="link-projeto" href="https://wa.me/5592986129883">WhatsApp</a>
