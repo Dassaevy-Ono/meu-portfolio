@@ -8,7 +8,7 @@ const translated = [...document.querySelectorAll('[data-en]')].map(element => ({
   element, pt: element.textContent.trim(), en: element.dataset.en,
 }));
 const defaults = { language: 'pt', theme: 'system', accent: 'teal', size: 'normal',
-  background: false, spotlight: false, motion: false };
+  background: true, spotlight: true, motion: true };
 let settings = { ...defaults };
 try {
   const saved = JSON.parse(localStorage.getItem('portfolio-preferencias'));
@@ -23,6 +23,41 @@ const hero = document.querySelector('.apresentacao');
 const canvas = document.querySelector('#pontos');
 const context = canvas.getContext('2d');
 let pointer = null;
+let lastRipple = null;
+const ripples = new Set();
+const maxRipples = 12;
+
+function removeRipple(ripple) {
+  ripple.remove();
+  ripples.delete(ripple);
+}
+
+function touchRipple(event) {
+  if (!settings.background || !settings.motion || reduced.matches) return;
+  if (event.touches.length !== 1) return;
+
+  const { clientX: x, clientY: y } = event.touches[0];
+  const now = performance.now();
+  if (event.type === 'touchmove' && lastRipple &&
+      (now - lastRipple.time < 45 || Math.hypot(x - lastRipple.x, y - lastRipple.y) < 17)) return;
+  lastRipple = { x, y, time: now };
+
+  if (ripples.size === maxRipples) removeRipple(ripples.values().next().value);
+  const ripple = document.createElement('span');
+  ripple.className = 'onda-toque';
+  ripple.setAttribute('aria-hidden', 'true');
+  ripple.style.left = x + 'px';
+  ripple.style.top = y + 'px';
+  ripple.addEventListener('animationend', event => {
+    if (event.animationName === 'onda-vida') removeRipple(ripple);
+  });
+  ripples.add(ripple);
+  document.body.append(ripple);
+}
+
+// Touch events keep reporting movement during a native scrolling gesture.
+window.addEventListener('touchstart', touchRipple, { passive: true });
+window.addEventListener('touchmove', touchRipple, { passive: true });
 const queries = {
   projetos: { sql: 'SELECT projeto, plataforma FROM portfolio;', rows: [
     ['Notícias do Ramos', 'Web'], ['Ambiencestudio R', 'Web'],
@@ -136,6 +171,9 @@ function apply() {
     else control.value = value;
   }
   root.dataset.spotlight = settings.spotlight && !reduced.matches;
+  if (!settings.background || !settings.motion || reduced.matches) {
+    for (const ripple of ripples) removeRipple(ripple);
+  }
   renderQuery();
   draw();
 }
